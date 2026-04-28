@@ -2,219 +2,319 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<title>Jean 💕 Anyeli</title>
+<title>💖 Regalo de Amor 💖</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Parisienne&family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
 
 <style>
-body {
-    margin: 0;
-    font-family: 'Playfair Display', serif;
-    background: #ff9aa2;
-    overflow: hidden;
+
+html, body{
+    margin:0;
+    padding:0;
+    height:100%;
+    overflow:hidden;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:linear-gradient(120deg,#ff9a9e,#fad0c4,#fbc2eb,#a18cd1);
+    background-size:300% 300%;
+    animation:fondo 10s ease infinite;
+    color:white;
+    text-align:center;
+}
+
+/* LOGIN */
+#bloqueo{
+    position:fixed;
+    width:100%;
+    height:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.login{
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+}
+
+.fila{
+    display:flex;
+    gap:15px;
+}
+
+.cuadro{
+    width:140px;
+    height:140px;
+    background:linear-gradient(135deg,#ff6a88,#ff99ac);
+    border-radius:20px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+input{
+    width:70%;
+    padding:10px;
+    border:none;
+    border-radius:10px;
+    text-align:center;
+}
+
+button{
+    padding:12px 25px;
+    border:none;
+    border-radius:25px;
+    background:white;
+    color:#ff4e50;
+    font-weight:bold;
+    cursor:pointer;
 }
 
 /* CONTENIDO */
-.contenedor {
-    text-align: center;
-    margin-top: 100px;
-    color: white;
-    position: relative;
-    z-index: 1;
+#contenido{
+    display:none;
+    padding:20px;
 }
 
-h1 {
-    font-family: 'Parisienne', cursive;
-    font-size: 3em;
+/* GALERÍA */
+.galeria{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    flex-wrap:wrap;
 }
 
-.texto {
-    font-size: 1.2em;
-    margin: 20px;
+/* FOTO + TEXTO ABAJO */
+.foto{
+    width:160px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
 }
 
-/* BOTÓN */
-button {
-    padding: 12px 25px;
-    font-size: 16px;
-    border: none;
-    border-radius: 25px;
-    background: #ff4b5c;
-    color: white;
-    cursor: pointer;
-    transition: 0.3s;
+.foto img{
+    width:150px;
+    height:150px;
+    border-radius:20px;
+    object-fit:cover;
+    box-shadow:0 10px 20px rgba(0,0,0,0.4);
+    transition:0.3s;
 }
 
-button:hover {
-    background: #ff1e40;
-    transform: scale(1.1);
+.foto img:hover{
+    transform:scale(1.05);
+}
+
+/* TEXTO DEBAJO COMPLETO */
+.foto span{
+    margin-top:8px;
+    font-size:11px;
+    line-height:1.4;
+    color:white;
+    max-width:150px;
+    text-align:center;
+
+    background:rgba(0,0,0,0.25);
+    padding:8px;
+    border-radius:10px;
+}
+
+/* MENSAJE FINAL */
+.mensaje{
+    margin-top:20px;
+    font-size:14px;
 }
 
 /* POPUP */
-.popup {
-    display: none;
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0,0,0,0.7);
-    justify-content: center;
-    align-items: center;
-    z-index: 9999;
+.popup{
+    display:none;
+    position:fixed;
+    width:100%;
+    height:100%;
+    top:0;
+    left:0;
+    background:rgba(0,0,0,0.7);
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+    box-sizing:border-box;
 }
 
-.amor {
-    background: white;
-    padding: 20px;
-    border-radius: 15px;
-    text-align: center;
-    max-width: 400px;
-    position: relative;
-    animation: aparecer 0.4s ease;
+.caja{
+    background:white;
+    color:black;
+    padding:25px;
+    border-radius:20px;
+    width:90%;
+    max-width:400px;
+    text-align:center;
 }
 
-@keyframes aparecer {
-    from {transform: scale(0.6); opacity: 0;}
-    to {transform: scale(1); opacity: 1;}
+.carta-img{
+    width:100%;
+    height:180px;
+    object-fit:cover;
+    border-radius:15px;
+    margin-top:10px;
 }
-
-.cerrar {
-    position: absolute;
-    right: 15px;
-    top: 10px;
-    font-size: 25px;
-    cursor: pointer;
-}
-
-/* CORAZONES */
-.corazones {
-    position: fixed;
-    width: 100%;
-    height: 100%;
-    overflow: hidden;
-    top: 0;
-    left: 0;
-    z-index: 0;
-}
-
-.corazon {
-    position: absolute;
-    width: 20px;
-    height: 20px;
-    background: red;
-    transform: rotate(45deg);
-    animation: subir linear forwards;
+.corazon{
+    position:absolute;
+    width:15px;
+    height:15px;
+    background:#ff4e6a;
+    transform:rotate(45deg);
+    opacity:0.7;
+    pointer-events:none;
+    animation:subir 5s linear forwards;
 }
 
 .corazon::before,
-.corazon::after {
-    content: "";
-    position: absolute;
-    width: 20px;
-    height: 20px;
-    background: red;
-    border-radius: 50%;
+.corazon::after{
+    content:"";
+    position:absolute;
+    width:15px;
+    height:15px;
+    background:#ff4e6a;
+    border-radius:50%;
 }
 
-.corazon::before {
-    top: -10px;
-}
+.corazon::before{left:-7px;}
+.corazon::after{top:-7px;}
 
-.corazon::after {
-    left: -10px;
-}
-
-@keyframes subir {
-    from {
-        transform: translateY(100vh) rotate(45deg);
-        opacity: 1;
+@keyframes subir{
+    0%{
+        transform:translateY(0) rotate(45deg);
+        opacity:0.7;
     }
-    to {
-        transform: translateY(-10vh) rotate(45deg);
-        opacity: 0;
+    100%{
+        transform:translateY(-120vh) rotate(45deg);
+        opacity:0;
     }
 }
 </style>
+
 </head>
 
 <body>
 
-<!-- 🎵 MÚSICA -->
-<audio id="musica" loop>
-    <source src="musica.mp3" type="audio/mpeg">
-</audio>
+<!-- LOGIN -->
+<div id="bloqueo">
 
-<div class="corazones"></div>
+<div class="login">
 
-<div class="contenedor">
-    <h1>Para Alguien Muy Especial 💕</h1>
+<div class="fila">
+<div class="cuadro"><input id="dia" placeholder="Día"></div>
+<div class="cuadro"><input id="mes" placeholder="Mes"></div>
+<div class="cuadro"><input id="anio" placeholder="Año"></div>
+</div>
 
-    <p class="texto">
-        Desde que llegaste, todo tiene más sentido.  
-        Tu sonrisa ilumina mis días y tu presencia hace que todo sea mejor.
-    </p>
+<button onclick="verificar()">Entrar 💕</button>
 
-    <button id="btn">Presionar aquí 💌</button>
+</div>
+
+</div>
+
+<!-- CONTENIDO -->
+<div id="contenido">
+
+<h1>🎂 Feliz Cumpleaños mi crespito💖</h1>
+
+<div class="galeria">
+
+<div class="foto">
+<img src="img1.jpg">
+<span>Mi felicidad es mayor cuando estoy  tu lado desde el dia
+    que nos volvimos a encontrar💓 siento esto que no puedo explicar 
+    en mi corazón te amo mas de lo que puedas pensar eres 
+    la persona en la que pienso al despertar, eres mi mas grande alegria 💞</span>
+</div>
+
+<div class="foto">
+<img src="img2.jpg">
+<span>
+Todos los momentos juntos que hemos tenido hasta este momento 
+    solo me hacen entender que eres mi vida entera
+    que cada dia que paso a tu lado son muy especiales como tu 
+🎂</span>
+</div>
+
+<div class="foto">
+<img src="img3.jpg">
+<span>El dia de hoy solo quiero decirte que lo pases muy bien en este dia 
+    tan especial como tu jaja solo no olvides que te amo y que eres mi vida entera 
+    que nunca olvides que estoy para ti y lo importante que eres para mi
+ 💕</span>
+</div>
+
+</div>
+
+<div class="mensaje">
+💖 Gracias por cada momento juntos, eres muy especial para mí 💕<br>
+</div>
+
+<button onclick="abrir()">amor abre esto 🎁</button>
+
 </div>
 
 <!-- POPUP -->
-<div id="popup" class="popup">
-    <div class="amor">
-        <span class="cerrar" id="cerrar">×</span>
+<div class="popup" id="popup">
+<div class="caja">
 
-        <h1>Jean 💕 Anyeli</h1>
-        <p>Un amor bonito y especial ✨</p>
+<h2>💖 Sorpresa</h2>
 
-        <p>
-        A veces la distancia se siente larga, pero nunca lo suficiente como para apagar lo que siento por ti.
-        No importa cuántos kilómetros nos separen, siempre encuentro la forma de sentirte cerca…
-        en cada pensamiento, en cada recuerdo y en cada latido.
+<p>
+Te amo muchísimo 💕<br>
+Eres lo mejor que me pasó ✨<br>
+Siempre estaré contigo 💖
+Deseo pertenecer a esta hermosa familia
+deseo mucho que nuestra relacion dure muchos años y que 
+al final cuando sienta que ya no pueda mas por todos los problemas
+estes tu ahi a mi lado diciendome "VISTE AL FINAL LO LOGRAMOS"<br>
 
-        Me haces falta en los pequeños momentos, en las risas que quisiera compartir contigo,
-        en los abrazos que aún están pendientes. Pero incluso así, sé que lo nuestro es fuerte.
+QUE TENGAS EL MEJOR CUMPLEAÑOS DEL MUNDO Y PERDON 
+POR NO PODER ESTAR A TU LADO<br>
 
-        Te pienso más de lo que imaginas, te extraño más de lo que digo
-        y te quiero mucho más de lo que las palabras pueden explicar 💕✨
-        </p>
-    </div>
+Te amo jamas lo dudes
+        FELIZ 26 AÑOS AMOR 
+    ya estas viejito 
+</p>
+
+<img class="carta-img" src="img4.jpg">
+
+<br><br>
+<button onclick="cerrar()">Cerrar</button>
+
+</div>
 </div>
 
 <script>
-// ELEMENTOS
-const btn = document.getElementById("btn");
-const popup = document.getElementById("popup");
-const cerrar = document.getElementById("cerrar");
-const musica = document.getElementById("musica");
 
-// BOTÓN
-btn.addEventListener("click", () => {
-    popup.style.display = "flex";
-    btn.style.display = "none";
+function verificar(){
 
-    musica.volume = 0.5; // volumen suave
-    musica.play(); // 🔥 inicia música
-});
+let d=document.getElementById("dia").value;
+let m=document.getElementById("mes").value;
+let a=document.getElementById("anio").value;
 
-// CERRAR
-cerrar.addEventListener("click", () => {
-    popup.style.display = "none";
-    btn.style.display = "inline-block";
-});
+if(d==="28" && m==="04" && a==="2020"){
+document.getElementById("bloqueo").style.display="none";
+document.getElementById("contenido").style.display="block";
+}else{
+alert("💔 Fecha incorrecta");
+}
 
-// CORAZONES
-const contenedor = document.querySelector(".corazones");
+}
 
-setInterval(() => {
-    const corazon = document.createElement("div");
-    corazon.classList.add("corazon");
-    corazon.style.left = Math.random() * 100 + "vw";
-    corazon.style.animationDuration = (Math.random() * 3 + 2) + "s";
+function abrir(){
+document.getElementById("popup").style.display="flex";
+}
 
-    contenedor.appendChild(corazon);
+function cerrar(){
+document.getElementById("popup").style.display="none";
+}
 
-    setTimeout(() => corazon.remove(), 5000);
-}, 300);
 </script>
 
 </body>
